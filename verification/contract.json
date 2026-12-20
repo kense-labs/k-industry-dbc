@@ -1,0 +1,8 @@
+{
+  "scope": "CAN DBC 信号数据库位域提取与物理量标定 (phys = raw * scale + offset)，校验位域边界 0..64 与合法比例因子。",
+  "domain": "起始位、位宽、比例因子与偏移量共 24 组 DBC 信号解码验证。",
+  "mutant": [
+    "    let phys = raw * scale + offset;",
+    "    let phys = raw * scale - offset;"
+  ]
+}
