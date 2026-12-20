@@ -1,6 +1,6 @@
 # k-industry-dbc
 
-K1844 · 信号数据库解析 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1844 · 信号数据库解析 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 CAN DBC 信号数据库位域提取与物理量标定 (phys = raw * scale + offset)，校验位域边界 0..64 与合法比例因子。
 
@@ -11,7 +11,7 @@ CAN DBC 信号数据库位域提取与物理量标定 (phys = raw * scale + offs
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import industry_dbc;`：
 
 ```sh
-k add kense-labs/k-industry-dbc --version "^0.1.0"
+k add kense-labs/k-industry-dbc --version "^0.1.1"
 k lock
 k audit
 ```
