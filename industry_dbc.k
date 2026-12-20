@@ -1,7 +1,7 @@
 namespace industry_dbc;
 
 import std;
-import .internal.core;
+import .internal.industry_dbc_core;
 
 struct SignalValue {
     ok:       bool = false,
@@ -23,7 +23,7 @@ fn read_signal(frame: const u8[:], start_bit: i64, bit_len: i64, scale: i64, off
     if scale <= 0 {
         return SignalValue { ok: false, rc: 2, .. };
     }
-    let raw = core::extract_le_bits(frame, start_bit, bit_len);
+    let raw = industry_dbc_core::extract_le_bits(frame, start_bit, bit_len);
     let phys = raw * scale + offset;
     return SignalValue { ok: true, rc: 0, raw: raw, physical: phys };
 }
