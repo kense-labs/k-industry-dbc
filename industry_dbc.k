@@ -10,13 +10,13 @@ struct SignalValue {
     physical: i64  = 0,
 }
 
-fn dbc_diagnostic(rc: i64) -> const u8[:] {
+inline fn dbc_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "signal_bit_range_out_of_frame"; }
     return "invalid_signal_scale";
 }
 
-fn read_signal(frame: const u8[:], start_bit: i64, bit_len: i64, scale: i64, offset: i64) -> SignalValue {
+inline fn read_signal(frame: const u8[:], start_bit: i64, bit_len: i64, scale: i64, offset: i64) -> SignalValue {
     if start_bit < 0 || bit_len < 1 || bit_len > 16 || start_bit + bit_len > frame.len * 8 {
         return SignalValue { ok: false, rc: 1, .. };
     }
